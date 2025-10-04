@@ -4,10 +4,11 @@ const taskSchema = new mongoose.Schema({
   title: String,
   description: String,
   date: String,
-  status: {
-    type: String,
-    enum: ["completed", "pending"],
-    default: "pending",
+  status: String,
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
   },
 });
 
