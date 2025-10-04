@@ -3,6 +3,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/DB");
 const userRoutes = require("./routes/useRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 
 dotenv.config();
 const app = express();
@@ -15,6 +16,8 @@ connectDB();
 
 // Routes
 app.use("/users", userRoutes);
+
+app.use("/tasks", taskRoutes);
 
 app.listen(port, () =>
   console.log(`Server running on http://localhost:${port}`)
